@@ -1,0 +1,38 @@
+-- SPDX-License-Identifier: GPL-3.0-or-later
+-- Better Lights Redux loader. Files load in the order listed here.
+
+BLR = BLR or {}
+BLR.Version = "1.0.0"
+BLR.Protocol = 1
+
+local ROOT = "blr/"
+
+local SHARED = {
+    "core/util",
+}
+
+local CLIENT_FILES = {
+}
+
+local SERVER_FILES = {
+}
+
+for _, name in ipairs(SHARED) do
+    AddCSLuaFile(ROOT .. name .. ".lua")
+    include(ROOT .. name .. ".lua")
+end
+
+if SERVER then
+    for _, name in ipairs(CLIENT_FILES) do AddCSLuaFile(ROOT .. name .. ".lua") end
+    for _, name in ipairs(SERVER_FILES) do include(ROOT .. name .. ".lua") end
+else
+    for _, name in ipairs(CLIENT_FILES) do include(ROOT .. name .. ".lua") end
+end
+
+-- Other addons register lights, weapon bases and settings from this hook,
+-- whichever of the two addons happened to load first.
+hook.Add("Initialize", "BLR_Register", function()
+    hook.Run("BLR_Register", BLR)
+    BLR.Ready = true
+    hook.Run("BLR_Loaded", BLR)
+end)
