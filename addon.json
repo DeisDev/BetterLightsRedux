@@ -1,0 +1,14 @@
+{
+	"title": "Better Lights Redux",
+	"type": "effects",
+	"tags": ["realism", "fun"],
+	"ignore": [
+		".git*",
+		".vscode/*",
+		"dev/*",
+		"reference/*",
+		"docs/*",
+		"*.md",
+		"LICENSE"
+	]
+}
