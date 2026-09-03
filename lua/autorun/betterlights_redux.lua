@@ -9,6 +9,7 @@ local ROOT = "blr/"
 
 local SHARED = {
     "core/util",
+    "core/settings",
 }
 
 local CLIENT_FILES = {
