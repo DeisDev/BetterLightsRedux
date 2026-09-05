@@ -16,6 +16,7 @@ local SHARED = {
 }
 
 local CLIENT_FILES = {
+    "client/i18n",
 }
 
 local SERVER_FILES = {
