@@ -8,8 +8,10 @@ BLR.Protocol = 1
 local ROOT = "blr/"
 
 local SHARED = {
+    "vendor/cami",
     "core/util",
     "core/settings",
+    "core/access",
 }
 
 local CLIENT_FILES = {
