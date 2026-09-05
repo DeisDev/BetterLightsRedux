@@ -12,6 +12,7 @@ local SHARED = {
     "core/util",
     "core/settings",
     "core/access",
+    "core/registry",
 }
 
 local CLIENT_FILES = {
