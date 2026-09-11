@@ -15,6 +15,7 @@ local SHARED = {
     "core/registry",
 
     "settings/general",
+    "settings/performance",
 }
 
 local CLIENT_FILES = {
