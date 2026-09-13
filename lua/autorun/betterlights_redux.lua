@@ -21,6 +21,7 @@ local SHARED = {
 local CLIENT_FILES = {
     "client/i18n",
     "client/render/lights",
+    "client/render/glows",
 }
 
 local SERVER_FILES = {
