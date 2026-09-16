@@ -16,6 +16,9 @@ local SHARED = {
 
     "settings/general",
     "settings/performance",
+
+    "lights/fire",
+    "lights/pickups",
 }
 
 local CLIENT_FILES = {
