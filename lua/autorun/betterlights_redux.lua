@@ -18,6 +18,7 @@ local SHARED = {
     "settings/performance",
 
     "lights/fire",
+    "lights/combine",
     "lights/pickups",
 }
 
