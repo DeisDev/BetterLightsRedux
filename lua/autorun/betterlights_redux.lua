@@ -19,6 +19,7 @@ local SHARED = {
 
     "lights/fire",
     "lights/combine",
+    "lights/creatures",
     "lights/pickups",
 }
 
@@ -26,6 +27,8 @@ local CLIENT_FILES = {
     "client/i18n",
     "client/render/lights",
     "client/render/glows",
+
+    "client/detect/entities",
 }
 
 local SERVER_FILES = {
