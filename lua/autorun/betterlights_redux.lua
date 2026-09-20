@@ -20,6 +20,8 @@ local SHARED = {
     "lights/fire",
     "lights/combine",
     "lights/creatures",
+    "lights/weapons",
+    "lights/projectiles",
     "lights/pickups",
 }
 
