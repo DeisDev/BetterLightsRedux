@@ -18,6 +18,7 @@ local SHARED = {
     "settings/performance",
 
     "lights/fire",
+    "lights/flashes",
     "lights/combine",
     "lights/creatures",
     "lights/weapons",
@@ -29,6 +30,7 @@ local CLIENT_FILES = {
     "client/i18n",
     "client/render/lights",
     "client/render/glows",
+    "client/render/flashes",
 
     "client/detect/entities",
 }
