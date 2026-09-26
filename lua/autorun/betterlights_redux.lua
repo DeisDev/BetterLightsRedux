@@ -32,6 +32,8 @@ local CLIENT_FILES = {
     "client/render/glows",
     "client/render/flashes",
 
+    "client/detect/effects",
+    "client/detect/explosions",
     "client/detect/entities",
 }
 
