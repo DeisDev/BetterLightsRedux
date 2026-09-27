@@ -34,6 +34,7 @@ local CLIENT_FILES = {
 
     "client/detect/effects",
     "client/detect/explosions",
+    "client/detect/impacts",
     "client/detect/entities",
 }
 
