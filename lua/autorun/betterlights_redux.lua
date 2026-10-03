@@ -31,6 +31,8 @@ local CLIENT_FILES = {
     "client/render/lights",
     "client/render/glows",
     "client/render/flashes",
+    "client/render/projectors",
+    "client/render/beams",
 
     "client/weapons/registry",
     "client/weapons/engine",
