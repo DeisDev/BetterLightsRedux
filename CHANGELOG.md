@@ -6,4 +6,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Muzzle flashes for players, NPCs and turrets, placed at the real muzzle.
 - Lights for fire, explosions, bullet impacts, Combine machines, creatures, weapons, projectiles and pickups.

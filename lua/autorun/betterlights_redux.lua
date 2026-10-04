@@ -15,6 +15,7 @@ local SHARED = {
     "core/registry",
 
     "settings/general",
+    "settings/muzzle",
     "settings/performance",
 
     "lights/fire",
@@ -38,6 +39,7 @@ local CLIENT_FILES = {
     "client/weapons/engine",
 
     "client/detect/effects",
+    "client/detect/muzzle",
     "client/detect/explosions",
     "client/detect/impacts",
     "client/detect/entities",
