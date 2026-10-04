@@ -46,6 +46,7 @@ local CLIENT_FILES = {
 }
 
 local SERVER_FILES = {
+    "server/shots",
 }
 
 for _, name in ipairs(SHARED) do
