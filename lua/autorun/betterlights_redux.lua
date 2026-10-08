@@ -37,6 +37,8 @@ local CLIENT_FILES = {
 
     "client/weapons/registry",
     "client/weapons/engine",
+    "client/weapons/tfa",
+    "client/weapons/m9k",
 
     "client/detect/effects",
     "client/detect/muzzle",
@@ -47,6 +49,7 @@ local CLIENT_FILES = {
 
 local SERVER_FILES = {
     "server/shots",
+    "server/m9k",
 }
 
 for _, name in ipairs(SHARED) do
