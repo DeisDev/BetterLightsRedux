@@ -38,9 +38,11 @@ local CLIENT_FILES = {
     "client/weapons/registry",
     "client/weapons/engine",
     "client/weapons/tfa",
+    "client/weapons/cw2",
     "client/weapons/arccw",
     "client/weapons/arc9",
     "client/weapons/m9k",
+    "client/weapons/fas2",
 
     "client/detect/effects",
     "client/detect/muzzle",
