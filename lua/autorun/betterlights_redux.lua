@@ -41,6 +41,7 @@ local CLIENT_FILES = {
     "client/weapons/cw2",
     "client/weapons/arccw",
     "client/weapons/arc9",
+    "client/weapons/tacrp",
     "client/weapons/m9k",
     "client/weapons/fas2",
 
