@@ -44,6 +44,7 @@ local CLIENT_FILES = {
     "client/weapons/tacrp",
     "client/weapons/m9k",
     "client/weapons/mwbase",
+    "client/weapons/sandstorm",
     "client/weapons/fas2",
 
     "client/detect/effects",
