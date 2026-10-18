@@ -46,6 +46,8 @@ local CLIENT_FILES = {
     "client/weapons/mwbase",
     "client/weapons/sandstorm",
     "client/weapons/fas2",
+    "client/weapons/draconic",
+    "client/weapons/vjbase",
 
     "client/detect/effects",
     "client/detect/muzzle",
@@ -56,6 +58,7 @@ local CLIENT_FILES = {
 
 local SERVER_FILES = {
     "server/shots",
+    "server/vjbase",
     "server/m9k",
 }
 
