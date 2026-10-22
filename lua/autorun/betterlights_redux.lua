@@ -54,6 +54,8 @@ local CLIENT_FILES = {
     "client/detect/explosions",
     "client/detect/impacts",
     "client/detect/entities",
+
+    "client/flashlight/cookies",
 }
 
 local SERVER_FILES = {
