@@ -59,6 +59,7 @@ local CLIENT_FILES = {
     "client/flashlight/cookies",
     "client/flashlight/mount",
     "client/flashlight/players",
+    "client/flashlight/bounce",
 }
 
 local SERVER_FILES = {
