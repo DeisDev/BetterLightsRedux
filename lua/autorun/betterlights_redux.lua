@@ -57,6 +57,8 @@ local CLIENT_FILES = {
     "client/detect/entities",
 
     "client/flashlight/cookies",
+    "client/flashlight/mount",
+    "client/flashlight/players",
 }
 
 local SERVER_FILES = {
