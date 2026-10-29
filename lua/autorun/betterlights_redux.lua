@@ -60,10 +60,12 @@ local CLIENT_FILES = {
     "client/flashlight/mount",
     "client/flashlight/players",
     "client/flashlight/bounce",
+    "client/flashlight/look",
 }
 
 local SERVER_FILES = {
     "server/shots",
+    "server/flashlight",
     "server/vjbase",
     "server/m9k",
 }
