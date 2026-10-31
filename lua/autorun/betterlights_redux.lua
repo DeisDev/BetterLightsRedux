@@ -61,6 +61,8 @@ local CLIENT_FILES = {
     "client/flashlight/players",
     "client/flashlight/bounce",
     "client/flashlight/look",
+    "client/flashlight/searchlights",
+    "client/flashlight/npcs",
 }
 
 local SERVER_FILES = {

@@ -9,4 +9,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Muzzle flashes for players, NPCs and turrets, placed at the real muzzle.
 - Built-in support for TFA, ArcCW, ARC9, Customizable Weaponry 2, Tactical RP, M9K, Modern Warfare Base, Sandstorm SWEP Base, FA:S 2.0, Draconic Base and VJ Base.
 - A new flashlight with seven lenses, custom textures, shadows, bounced light, sway and glare.
+- Working searchlights for scanners and helicopters.
 - Lights for fire, explosions, bullet impacts, Combine machines, creatures, weapons, projectiles and pickups.
