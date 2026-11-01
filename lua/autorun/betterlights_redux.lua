@@ -66,6 +66,7 @@ local CLIENT_FILES = {
 }
 
 local SERVER_FILES = {
+    "server/npc_state",
     "server/shots",
     "server/flashlight",
     "server/vjbase",
