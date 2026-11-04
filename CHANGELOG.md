@@ -11,3 +11,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A new flashlight with seven lenses, custom textures, shadows, bounced light, sway and glare.
 - Working searchlights for scanners and helicopters.
 - Lights for fire, explosions, bullet impacts, Combine machines, creatures, weapons, projectiles and pickups.
+- Server settings that admins can force for everyone.

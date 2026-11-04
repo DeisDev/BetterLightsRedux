@@ -12,6 +12,7 @@ local SHARED = {
     "core/util",
     "core/settings",
     "core/access",
+    "core/policy",
     "core/registry",
 
     "settings/general",
@@ -30,6 +31,7 @@ local SHARED = {
 
 local CLIENT_FILES = {
     "client/i18n",
+    "client/server_link",
     "client/render/lights",
     "client/render/glows",
     "client/render/flashes",
@@ -66,6 +68,7 @@ local CLIENT_FILES = {
 }
 
 local SERVER_FILES = {
+    "server/policy",
     "server/npc_state",
     "server/shots",
     "server/flashlight",
