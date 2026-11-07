@@ -14,6 +14,7 @@ local SHARED = {
     "core/access",
     "core/policy",
     "core/registry",
+    "core/compat",
 
     "settings/general",
     "settings/flashlight",
@@ -27,6 +28,8 @@ local SHARED = {
     "lights/weapons",
     "lights/projectiles",
     "lights/pickups",
+
+    "compat/projectilemod",
 }
 
 local CLIENT_FILES = {
