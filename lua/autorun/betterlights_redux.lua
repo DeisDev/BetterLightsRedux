@@ -68,6 +68,8 @@ local CLIENT_FILES = {
     "client/flashlight/look",
     "client/flashlight/searchlights",
     "client/flashlight/npcs",
+
+    "client/actions",
 }
 
 local SERVER_FILES = {
