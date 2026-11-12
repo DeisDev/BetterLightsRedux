@@ -70,6 +70,7 @@ local CLIENT_FILES = {
     "client/flashlight/npcs",
 
     "client/actions",
+    "client/profiles",
 }
 
 local SERVER_FILES = {
