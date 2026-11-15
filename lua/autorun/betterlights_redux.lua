@@ -72,6 +72,7 @@ local CLIENT_FILES = {
     "client/actions",
     "client/profiles",
     "client/ui/skin",
+    "client/ui/controls",
 }
 
 local SERVER_FILES = {
