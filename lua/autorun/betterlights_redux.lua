@@ -74,6 +74,8 @@ local CLIENT_FILES = {
     "client/ui/skin",
     "client/ui/controls",
     "client/ui/rows",
+    "client/ui/window",
+    "client/ui/entrypoints",
 }
 
 local SERVER_FILES = {
