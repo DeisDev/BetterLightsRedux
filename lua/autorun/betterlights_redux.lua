@@ -75,6 +75,7 @@ local CLIENT_FILES = {
     "client/ui/controls",
     "client/ui/rows",
     "client/ui/window",
+    "client/ui/pages/home",
     "client/ui/entrypoints",
 }
 
