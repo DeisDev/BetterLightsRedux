@@ -71,6 +71,7 @@ local CLIENT_FILES = {
 
     "client/actions",
     "client/profiles",
+    "client/news",
     "client/ui/skin",
     "client/ui/controls",
     "client/ui/rows",
@@ -79,6 +80,7 @@ local CLIENT_FILES = {
     "client/ui/pages/profiles",
     "client/ui/pages/compatibility",
     "client/ui/pages/server",
+    "client/ui/pages/news",
     "client/ui/pages/developer",
     "client/ui/entrypoints",
 }
