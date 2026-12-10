@@ -15,3 +15,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A new settings window with search, key binds, presets, profiles and share codes.
 - News and release notes in the settings window, downloaded from GitHub.
 - Server settings that admins can force for everyone.
+- An API for adding lights, flashes, lenses, keys and weapon bases, and for supporting other addons.
