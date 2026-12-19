@@ -16,7 +16,7 @@ BLR.Muzzle.cfg = {
     color = add("flash", "color", { default = Color(255, 176, 98) }),
     colorPulse = add("flash", "color_pulse", { default = Color(110, 190, 255) }),
     brightness = add("flash", "brightness", { default = 1, min = 0, max = 4, format = "percent" }),
-    reach = add("flash", "reach", { default = 340, min = 50, max = 800, decimals = 0, format = "units" }),
+    reach = add("flash", "reach", { default = 200, min = 50, max = 800, decimals = 0, format = "units" }),
     duration = add("flash", "duration", { default = 0.07, min = 0.02, max = 0.4, format = "seconds" }),
 
     shadows = add("realism", "shadows", { default = true }),
