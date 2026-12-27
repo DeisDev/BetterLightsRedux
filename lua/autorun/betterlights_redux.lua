@@ -69,6 +69,8 @@ local CLIENT_FILES = {
     "client/flashlight/searchlights",
     "client/flashlight/npcs",
 
+    "client/maplights/worldlights",
+
     "client/actions",
     "client/profiles",
     "client/news",
