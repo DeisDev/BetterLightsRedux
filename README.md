@@ -11,6 +11,7 @@ It is a rewrite of [Better Lights](https://steamcommunity.com/sharedfiles/filede
 - Explosions, bullet impacts, rocket launches and energy blasts light up their surroundings.
 - Combine soldiers, mines, turrets, manhacks, creatures, projectiles and pickups glow. Machines show their real state, so a hacked mine changes colour.
 - Scanner and helicopter searchlights light what they point at.
+- Map shadows: the map's own lights can cast real-time shadows from players, NPCs and props. Off unless you turn it on or pick the Cinematic preset.
 - TFA, ArcCW, ARC9, Customizable Weaponry 2, Tactical RP, M9K, Modern Warfare Base, Sandstorm SWEP Base, FA:S 2.0, Draconic Base, VJ Base and JMod guns are supported.
 - Every option is in one searchable window, with key binds, presets, profiles and share codes.
 - Admins can force settings for everyone on a server.
@@ -41,5 +42,7 @@ Almost everything runs on your own computer. A server without the addon has to a
 ## License
 
 Better Lights Redux is free software under the [GNU General Public License](LICENSE), version 3 or any later version.
+
+Map shadows are based on the idea of [DLaS - Dynamic Lights and Shadows](https://steamcommunity.com/sharedfiles/filedetails/?id=3843858320) by Vuthakral. None of its code or files are used.
 
 The interface uses the Silk icons by Mark James that come with Garry's Mod. CAMI keeps its own license, at the top of `lua/blr/vendor/cami.lua`.

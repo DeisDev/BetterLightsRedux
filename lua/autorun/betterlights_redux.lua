@@ -19,6 +19,7 @@ local SHARED = {
     "settings/general",
     "settings/flashlight",
     "settings/muzzle",
+    "settings/maplights",
     "settings/performance",
 
     "lights/fire",
@@ -70,6 +71,7 @@ local CLIENT_FILES = {
     "client/flashlight/npcs",
 
     "client/maplights/worldlights",
+    "client/maplights/shadows",
 
     "client/actions",
     "client/profiles",

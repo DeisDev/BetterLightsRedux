@@ -26,7 +26,8 @@ P.Meta = Projector
 
 --- Creates a beam. Set its fields freely; update(self, dt) runs once per frame
 -- before it is drawn.
--- fields = { on, pos, ang, color, brightness, fov, near, far, texture, shadows, falloff, priority, update }
+-- fields = { on, pos, ang, color, brightness, fov, near, far, texture, shadows, falloff, priority, update,
+--   needsShadows = true to go without a beam rather than have one that shines through walls }
 function P.Create(fields)
     local projector = setmetatable(fields or {}, Projector)
     projector.pos = projector.pos or Vector()
@@ -129,7 +130,11 @@ local function update(eye, viewAngles)
         if i <= limit then
             local shadows = projector.shadows and shadowBudget > 0
             if shadows then shadowBudget = shadowBudget - 1 end
-            apply(projector, shadows or false)
+            if shadows or not projector.needsShadows then
+                apply(projector, shadows or false)
+            elseif projector.engine then
+                release(projector)
+            end
         elseif projector.engine then
             release(projector)
         end

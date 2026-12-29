@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A new flashlight with seven lenses, custom textures, shadows, bounced light, sway and glare.
 - Support for ProjectileMod+.
 - Working searchlights for scanners and helicopters.
+- Optional real-time shadows from the map's own lights.
 - Lights for fire, explosions, bullet impacts, Combine machines, creatures, weapons, projectiles and pickups.
 - A new settings window with search, key binds, presets, profiles and share codes.
 - News and release notes in the settings window, downloaded from GitHub.

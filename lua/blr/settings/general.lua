@@ -14,6 +14,7 @@ S.AddPage({
 S.AddPage({ id = "muzzle", icon = "asterisk_yellow", order = 30, group = "lights", master = "muzzle.enabled" })
 S.AddPage({ id = "effects", icon = "bomb", order = 40, group = "lights" })
 S.AddPage({ id = "world", icon = "world", order = 50, group = "lights", tabs = "sections" })
+S.AddPage({ id = "maplights", icon = "building", order = 55, group = "lights", master = "maplights.enabled" })
 S.AddPage({ id = "performance", icon = "chart_bar", order = 60, group = "setup" })
 S.AddPage({ id = "compatibility", icon = "plugin", order = 70, group = "setup" })
 S.AddPage({ id = "profiles", icon = "disk", order = 80, group = "setup" })

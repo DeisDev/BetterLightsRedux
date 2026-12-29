@@ -23,7 +23,7 @@ P.Presets = {
         id = "cinematic",
         values = {
             ["performance.lights"] = "24", ["performance.flashes"] = "10", ["performance.distance"] = "5000", ["performance.projectors"] = "8",
-            ["performance.projector_shadows"] = "8", ["performance.impact_lights"] = "6", ["muzzle.brightness"] = "1.25", ["flash.explosion.brightness"] = "1.3",
+            ["performance.projector_shadows"] = "8", ["performance.impact_lights"] = "6", ["maplights.enabled"] = "1", ["muzzle.brightness"] = "1.25", ["flash.explosion.brightness"] = "1.3",
             ["flashlight.cookie"] = "incandescent", ["flashlight.color"] = "255 226 188", ["flashlight.shaft"] = "1", ["flashlight.sway"] = "1.3",
         },
     },
