@@ -72,6 +72,7 @@ local CLIENT_FILES = {
 
     "client/maplights/worldlights",
     "client/maplights/shadows",
+    "client/maplights/body",
 
     "client/actions",
     "client/profiles",
