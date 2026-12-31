@@ -1,5 +1,8 @@
 # Better Lights Redux
 
+> [!WARNING]
+> **Not released yet.** This addon is still in development. Things may change or break before 1.0.0.
+
 Better Lights Redux adds light to the things in Garry's Mod that should give it off: gunfire, explosions, fire, Combine machines, energy weapons and more. It also replaces the flashlight.
 
 It is a rewrite of [Better Lights](https://steamcommunity.com/sharedfiles/filedetails/?id=3597784225). Turn the original off before using this one, or every light is drawn twice.
