@@ -20,6 +20,7 @@ S.AddPage({ id = "compatibility", icon = "plugin", order = 70, group = "setup" }
 S.AddPage({ id = "profiles", icon = "disk", order = 80, group = "setup" })
 S.AddPage({ id = "options", icon = "cog", order = 85, group = "setup" })
 S.AddPage({ id = "server", icon = "server", order = 90, group = "setup" })
+S.AddPage({ id = "about", icon = "information", order = 95, group = "about" })
 S.AddPage({ id = "news", icon = "newspaper", order = 100, group = "about" })
 S.AddPage({ id = "developer", icon = "wrench", order = 110, group = "about" })
 

@@ -87,6 +87,7 @@ local CLIENT_FILES = {
     "client/ui/pages/profiles",
     "client/ui/pages/compatibility",
     "client/ui/pages/server",
+    "client/ui/pages/about",
     "client/ui/pages/news",
     "client/ui/pages/developer",
     "client/ui/entrypoints",
