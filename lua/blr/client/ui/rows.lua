@@ -170,6 +170,16 @@ function UI.Card(id, defs)
     header:Dock(TOP)
     card.rows = { header }
 
+    -- The whole line opens the light; only the checkbox switches it.
+    header.title:SetMouseInputEnabled(false)
+    header:SetCursor("hand")
+    header.OnMousePressed = function(_, code)
+        if code == MOUSE_LEFT then card:SetOpen(not card.open) end
+    end
+    header.Paint = function(self, w, h)
+        if self:IsHovered() then draw.RoundedBox(4, 2, 2, w - 4, h - 3, UI.Colors.raised) end
+    end
+
     local arrow = vgui.Create("BLR.IconButton", header)
     arrow.icon = function() return card.open and "bullet_arrow_up" or "bullet_arrow_down" end
     arrow.onClick = function() card:SetOpen(not card.open) end

@@ -7,7 +7,9 @@ local L = BLR.L
 concommand.Add("blr_menu", function(_, _, args) if args[1] then UI.Open(args[1]) else UI.Toggle() end end,
     function(command)
         local out = {}
-        for i, page in ipairs(BLR.Settings.pages) do out[i] = command .. " " .. page.id end
+        for _, page in ipairs(BLR.Settings.pages) do
+            if UI.IsListed(page) then out[#out + 1] = command .. " " .. page.id end
+        end
         return out
     end)
 

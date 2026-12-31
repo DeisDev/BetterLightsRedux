@@ -1,6 +1,6 @@
 local S = BLR.Settings
 
-S.AddPage({ id = "home", icon = "house", order = 10, group = "home", master = "general.enabled" })
+S.AddPage({ id = "home", icon = "house", order = 10, group = "home" })
 S.AddPage({
     id = "flashlight", icon = "lightbulb", order = 20, group = "lights", master = "flashlight.enabled",
     tabs = {
@@ -22,7 +22,14 @@ S.AddPage({ id = "options", icon = "cog", order = 85, group = "setup" })
 S.AddPage({ id = "server", icon = "server", order = 90, group = "setup" })
 S.AddPage({ id = "about", icon = "information", order = 95, group = "about" })
 S.AddPage({ id = "news", icon = "newspaper", order = 100, group = "about" })
-S.AddPage({ id = "developer", icon = "wrench", order = 110, group = "about" })
+S.AddPage({
+    id = "developer", icon = "wrench", order = 110, group = "about",
+    tabs = {
+        { id = "lights", sections = { "overlay" } },
+        { id = "inspect", sections = {} },
+        { id = "shots", sections = { "shots" } },
+    },
+})
 
 local function add(def)
     def.page = def.page or "home"

@@ -29,20 +29,26 @@ local function addAuthor(page)
     local avatar = vgui.Create("AvatarImage", panel)
     avatar:SetSize(64, 64)
     avatar:SetSteamID(AUTHOR.steamID, 64)
+    local labels = {}
     local function label(text, font, y)
         local control = vgui.Create("DLabel", panel)
         control:SetFont(font)
         control:SetText(text)
-        control:SizeToContents()
-        control:SetPos(76, y)
+        control:SetTall(20)
+        control:SetPos(78, y)
+        labels[#labels + 1] = control
     end
-    label(L("blr.about.version", { version = BLR.Version }), "BLR.Bold", 0)
-    label(L("blr.about.author", { name = AUTHOR.name }), "BLR.Text", 19)
+    label(L("blr.about.version", { version = BLR.Version }), "BLR.Bold", 11)
+    label(L("blr.about.author", { name = AUTHOR.name }), "BLR.Text", 33)
     local button = vgui.Create("BLR.Button", panel)
     button.text = L("blr.about.profile")
     button.onClick = function() gui.OpenURL(AUTHOR.url) end
     button:Fit()
-    button:SetPos(76, 64 - button:GetTall())
+    -- In line with the buttons of the groups below.
+    panel.PerformLayout = function(_, w, h)
+        button:SetPos(w - button:GetWide() - 12, (h - button:GetTall()) / 2)
+        for _, control in ipairs(labels) do control:SetWide(button:GetX() - 78 - 12) end
+    end
     page:Place(panel)
 end
 
@@ -67,5 +73,5 @@ UI.SetBuilder("about", function(page)
     addLink(links, { title = L("blr.about.github"), help = L("blr.about.github.help"), icon = "page_white_code", url = REPOSITORY })
     addLink(links, { title = L("blr.about.issues"), help = L("blr.about.issues.help"), icon = "bug", url = REPOSITORY .. "/issues" })
     addLink(links, { title = L("blr.about.license"), help = L("blr.about.license.help"), icon = "page_white_text", url = REPOSITORY .. "/blob/main/LICENSE" })
-    addLink(links, { title = "NWMPublisher", help = L("blr.about.nwmpublisher.help"), icon = "package_go", url = "https://github.com/DeisDev/nwmpublisher" })
+    addLink(links, { title = "NWMPublisher", help = L("blr.about.nwmpublisher.help"), icon = "betterlights_redux/icon16/nwmpublisher.png", url = "https://github.com/DeisDev/nwmpublisher" })
 end)

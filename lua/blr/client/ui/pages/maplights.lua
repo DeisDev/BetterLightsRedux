@@ -16,14 +16,8 @@ UI.SetBuilder("maplights", function(page)
     local map = page:Group(L("blr.maplights.this_map", { map = game.GetMap() }), "maplights_map")
     local function off() return not M.cfg.enabled.value end
 
-    local found = map:Add(UI.Line(L("blr.maplights.found"))):AddSide(vgui.Create("DLabel"))
-    found:SetFont("BLR.Text")
-    found:SetTextColor(UI.Colors.muted)
-    found:SetContentAlignment(6)
-    found:SetWide(160)
-    found.Think = function(self)
-        local text = off() and L("blr.state.off") or L("blr.maplights.in_use", { total = #M.lights, active = table.Count(M.active) })
-        if self:GetText() ~= text then self:SetText(text) end
+    map:Add(UI.Line(L("blr.maplights.found"))):AddSide(vgui.Create("BLR.Value")).read = function()
+        return off() and L("blr.state.off") or L("blr.maplights.in_use", { total = #M.lights, active = table.Count(M.active) })
     end
 
     local slider = map:Add(UI.Line(L("blr.setting.maplights.map_brightness"), L("blr.setting.maplights.map_brightness.help"))):AddSide(vgui.Create("BLR.Slider"))

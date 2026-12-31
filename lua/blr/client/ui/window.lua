@@ -18,12 +18,27 @@ local GROUPS = {
     { id = "about", icon = "information" },
 }
 
--- Forced settings mean nothing when there is only one player.
-local function isListed(page)
-    return page.id ~= "server" or not game.SinglePlayer()
+local developer = GetConVar("developer")
+
+--- Whether the game's own "developer" console variable is on.
+function UI.DeveloperMode() return developer:GetInt() >= 1 end
+
+--- Whether a page is offered at the moment.
+function UI.IsListed(page)
+    -- Forced settings mean nothing when there is only one player.
+    if page.id == "server" then return not game.SinglePlayer() end
+    if page.id == "developer" then return UI.DeveloperMode() end
+    return true
 end
 
-local function buildTree(tree, window)
+local function buildTree(window)
+    if IsValid(window.tree) then window.tree:Remove() end
+    local tree = vgui.Create("DTree", window.nav)
+    window.tree = tree
+    tree:Dock(FILL)
+    tree:SetLineHeight(24)
+    tree:GetVBar():SetHideButtons(true)
+
     window.nodes = {}
     local function add(parent, page)
         local icon = page.id == "news" and BLR.News.Unread() and "new" or page.icon or "plugin"
@@ -42,10 +57,16 @@ local function buildTree(tree, window)
     for _, group in ipairs(GROUPS) do
         local parent
         for _, page in ipairs(S.pages) do
-            if (page.group or "addons") == group.id and isListed(page) then
+            if (page.group or "addons") == group.id and UI.IsListed(page) then
                 if not parent then
                     parent = tree:AddNode(L("blr.group." .. group.id), "icon16/" .. group.icon .. ".png")
                     parent.Label:SetFont("BLR.Text")
+                    parent.DoClick = function(self)
+                        self:SetExpanded(not self:GetExpanded(), true)
+                        -- A click selects the heading, but the open page is still the one to mark.
+                        tree:SetSelectedItem(window.nodes[window.current])
+                        return true
+                    end
                 end
                 add(parent, page)
             end
@@ -68,7 +89,7 @@ local function search(window, query)
         for _, word in ipairs(words) do
             if not string.find(text, word, 1, true) then found = false break end
         end
-        if found and count < MAX_RESULTS then
+        if found and count < MAX_RESULTS and UI.IsListed(S.pageById[def.page]) then
             if not byPage[def.page] then
                 byPage[def.page] = {}
                 order[#order + 1] = def.page
@@ -160,6 +181,7 @@ function UI.Open(pageId)
     end
 
     local nav = vgui.Create("DPanel", window)
+    window.nav = nav
     nav:SetPaintBackground(false)
     nav:Dock(LEFT)
     nav:SetWide(200)
@@ -180,11 +202,6 @@ function UI.Open(pageId)
             if window.searching then search(window, text) else window:Show(window.current) end
         end)
     end
-
-    local tree = vgui.Create("DTree", nav)
-    tree:Dock(FILL)
-    tree:SetLineHeight(24)
-    tree:GetVBar():SetHideButtons(true)
 
     -- Only for people who may change the server's settings.
     local everyone = vgui.Create("DCheckBoxLabel", nav)
@@ -212,6 +229,11 @@ function UI.Open(pageId)
         if everyone:IsVisible() ~= allowed then
             everyone:SetVisible(allowed)
             nav:InvalidateLayout()
+        end
+        if self.developer ~= UI.DeveloperMode() then
+            self.developer = UI.DeveloperMode()
+            buildTree(self)
+            if self.current == "developer" then self:Show("home") else self.tree:SetSelectedItem(self.nodes[self.current]) end
         end
         -- Losing the rights drops back to the player's own settings.
         if UI.serverMode and not BLR.Link.canManage then everyone:SetChecked(false) UI.serverMode = false end
@@ -287,11 +309,16 @@ function UI.Open(pageId)
     end
 
     function window:Show(id)
-        if not S.pageById[id] then id = "home" end
         local page = S.pageById[id]
+        if not page or not UI.IsListed(page) then
+            id = "home"
+            page = S.pageById[id]
+        end
         self.current, self.searching = id, false
         self.search:SetText("")
-        if IsValid(self.nodes[id]) then tree:SetSelectedItem(self.nodes[id]) end
+        self.tree:SetSelectedItem(self.nodes[id])
+        local heading = self.nodes[id]:GetParentNode()
+        if heading ~= self.tree:Root() and not heading:GetExpanded() then heading:SetExpanded(true, true) end
 
         local help = "blr.page." .. id .. ".desc"
         self:SetHeader(L("blr.page." .. id), UI.serverMode and L("blr.mode.server.help") or BLR.HasPhrase(help) and L(help) or nil)
@@ -319,7 +346,8 @@ function UI.Open(pageId)
         cookie.Set("blr_page", id)
     end
 
-    buildTree(tree, window)
+    window.developer = UI.DeveloperMode()
+    buildTree(window)
     window:Show(pageId or cookie.GetString("blr_page", "home"))
     rest:RequestFocus()
     return window

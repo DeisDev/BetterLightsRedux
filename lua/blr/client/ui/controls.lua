@@ -82,22 +82,21 @@ register("Slider", "DNumSlider", {
     Setup = function(self, def)
         self.def = def
         self.factor = def.format == "percent" and 100 or 1
-        self:SetSize(def.format and 260 or 240, 24)
+        self:SetSize(260, 24)
         self.Label:SetVisible(false)
         self.TextArea:SetFont("BLR.Text")
         self.TextArea:SetPaintBackground(true)
         self.TextArea:SetWide(50)
         self.TextArea:DockMargin(6, 1, 0, 1)
-        if def.format then
-            local unit = vgui.Create("DLabel", self)
-            unit:SetText(string.Trim(L("blr.unit." .. def.format, { value = "" })))
-            unit:SetFont("BLR.Text")
-            unit:SetTextColor(UI.Colors.muted)
-            unit:SetWide(16)
-            unit:DockMargin(4, 0, 0, 0)
-            unit:Dock(RIGHT)
-            unit:SetZPos(-1)
-        end
+        -- Kept when there is no unit, so sliders below each other line up.
+        local unit = vgui.Create("DLabel", self)
+        unit:SetText(def.format and string.Trim(L("blr.unit." .. def.format, { value = "" })) or "")
+        unit:SetFont("BLR.Text")
+        unit:SetTextColor(UI.Colors.muted)
+        unit:SetWide(16)
+        unit:DockMargin(4, 0, 0, 0)
+        unit:Dock(RIGHT)
+        unit:SetZPos(-1)
         self.syncing = true
         self:SetMinMax(def.min * self.factor, def.max * self.factor)
         self:SetDecimals(def.format == "percent" and 0 or def.decimals)
@@ -239,7 +238,7 @@ register("TextField", "DTextEntry", {
     end,
 })
 
-local PAD, INDENT, LINE = 12, 26, 34
+local PAD, INDENT, LINE, GAP = 12, 26, 34, 12
 
 -- One line of a group: something small on the left, a title with optional help
 -- below it, and controls on the right.
@@ -286,7 +285,7 @@ register("Line", "DPanel", {
             if panel:IsVisible() then
                 x = x - panel:GetWide()
                 panel:SetPos(x, math.floor((h - panel:GetTall()) / 2))
-                x = x - 6
+                x = x - GAP
             end
         end
         local left = PAD + self.indent
@@ -313,12 +312,92 @@ function UI.Line(title, help)
     return vgui.Create("BLR.Line"):Setup(title, help)
 end
 
+--- A 16x16 picture: the name of one of the game's icons, or the path of one of ours.
 function UI.Icon(name)
     local image = vgui.Create("DImage")
     image:SetSize(16, 16)
-    image:SetImage("icon16/" .. name .. ".png")
+    image:SetImage(string.find(name, "/", 1, true) and name or "icon16/" .. name .. ".png")
     return image
 end
+
+-- A few words at the end of a line, read every frame. A DLabel this font is
+-- right-aligned in cuts off the last letter.
+register("Value", "DPanel", {
+    Init = function(self) self:SetSize(160, 18) end,
+    Paint = function(self, w, h)
+        draw.SimpleText(self.read(), "BLR.Text", w - 1, h / 2, UI.Colors.muted, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
+    end,
+})
+
+-- A bar with its numbers beside it. read() returns used, limit, text.
+register("Meter", "DPanel", {
+    Init = function(self) self:SetSize(300, 18) end,
+    Paint = function(self, w, h)
+        local used, limit, text = self.read()
+        local track, y = 140, math.floor(h / 2) - 3
+        local x = w - track
+        draw.RoundedBox(3, x, y, track, 6, UI.Colors.border)
+        local filled = limit > 0 and math.Clamp(used / limit, 0, 1) * track or 0
+        if filled >= 1 then draw.RoundedBox(3, x, y, math.max(filled, 6), 6, used >= limit and UI.Colors.tab or UI.Colors.fill) end
+        draw.SimpleText(text, "BLR.Text", x - GAP, h / 2, UI.Colors.muted, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
+    end,
+})
+
+local function shorten(text, font, width)
+    surface.SetFont(font)
+    if surface.GetTextSize(text) <= width then return text end
+    while #text > 0 and surface.GetTextSize(text .. "...") > width do text = string.sub(text, 1, utf8.offset(text, -1) - 1) end
+    return text .. "..."
+end
+
+-- Rows of text that are read again four times a second.
+-- fields: columns = { { title, width, right } }, one without a width takes what is left;
+-- empty = text for no rows; read() returns rows of { cell, cell, ..., color }
+register("Table", "DPanel", {
+    Init = function(self)
+        self:SetPaintBackground(false)
+        self.rows, self.nextRead = {}, 0
+    end,
+    Think = function(self)
+        if RealTime() < self.nextRead then return end
+        self.nextRead = RealTime() + 0.25
+        local rows = self.read()
+        local free = self:GetWide() - PAD * 2 - (#self.columns - 1) * GAP
+        for _, column in ipairs(self.columns) do free = free - (column.width or 0) end
+        for _, row in ipairs(rows) do
+            for i, column in ipairs(self.columns) do
+                local width = (column.width or free) - (i == 1 and row.color and 18 or 0)
+                row[i] = shorten(row[i], "BLR.Text", width)
+            end
+        end
+        self.rows, self.free = rows, free
+        local tall = 30 + math.max(#rows, 1) * 24 + 4
+        if tall ~= self:GetTall() then self:SetTall(tall) end
+    end,
+    Paint = function(self)
+        local function line(cells, y, color)
+            local x = PAD
+            for i, column in ipairs(self.columns) do
+                local width = column.width or self.free or 0
+                local left = x
+                if i == 1 and cells.color then
+                    draw.RoundedBox(3, x, y - 5, 10, 10, cells.color)
+                    left = x + 18
+                end
+                draw.SimpleText(cells[i], "BLR.Text", column.right and x + width or left, y, color, column.right and TEXT_ALIGN_RIGHT or TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+                x = x + width + GAP
+            end
+        end
+        if #self.rows == 0 then
+            draw.SimpleText(self.empty, "BLR.Text", PAD, 29, UI.Colors.muted, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+            return
+        end
+        local titles = {}
+        for i, column in ipairs(self.columns) do titles[i] = column.title end
+        line(titles, 16, UI.Colors.muted)
+        for i, row in ipairs(self.rows) do line(row, 18 + i * 24, UI.Colors.text) end
+    end,
+})
 
 -- Lines that belong together.
 register("Group", "DPanel", {
@@ -416,7 +495,7 @@ register("Page", "DScrollPanel", {
             table.Merge(button:GetTable(), spec)
             button:Fit()
             button:Dock(LEFT)
-            button:DockMargin(0, 0, 6, 0)
+            button:DockMargin(0, 0, 8, 0)
         end
         return self:Place(row)
     end,

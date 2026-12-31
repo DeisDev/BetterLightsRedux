@@ -42,15 +42,7 @@ UI.SetBuilder("home", function(page, window)
             local line = lights:Add(UI.Line(L("blr.page." .. other.id)))
             line:SetLeft(UI.Icon(other.icon))
             button(line, { text = L("blr.action.open"), onClick = function() window:Show(other.id) end })
-            local state = line:AddSide(vgui.Create("DLabel"))
-            state:SetFont("BLR.Text")
-            state:SetTextColor(UI.Colors.muted)
-            state:SetContentAlignment(6)
-            state:SetWide(110)
-            state.Think = function(self)
-                local text = status(other)
-                if self:GetText() ~= text then self:SetText(text) end
-            end
+            line:AddSide(vgui.Create("BLR.Value")).read = function() return status(other) end
         end
     end
 

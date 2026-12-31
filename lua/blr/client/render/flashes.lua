@@ -53,6 +53,7 @@ function BLR.EmitFlash(id, pos, options)
     if not cfg.enabled.value then return end
     options = options or {}
     return F.Emit({
+        id = id,
         pos = pos,
         color = options.color or cfg.color.value,
         size = cfg.size.value * (options.sizeScale or 1),

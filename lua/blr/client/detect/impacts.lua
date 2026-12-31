@@ -8,8 +8,9 @@ local M = BLR.Muzzle
 -- "all surfaces" is on.
 local SPARKS = {
     solidmetal = 1, metal = 1, metal_box = 1, metalgrate = 1, metalvent = 0.9, metalpanel = 1, chainlink = 0.7,
-    metalvehicle = 1, strider = 1, computer = 1, combine_metal = 1, combine_glass = 0.8, weapon = 0.9,
-    concrete = 0.45, rock = 0.5, boulder = 0.5, brick = 0.45, concrete_block = 0.45, tile = 0.4, glass = 0.25, default = 0.4,
+    metalvehicle = 1, metal_barrel = 1, metal_seafloorcar = 1, popcan = 0.7,
+    strider = 1, computer = 1, combine_metal = 1, combine_glass = 0.8, weapon = 0.9,
+    concrete = 0.8, rock = 0.8, boulder = 0.8, brick = 0.8, concrete_block = 0.8, tile = 0.7, glass = 0.4, default = 0.7,
 }
 local FLESH = BLR.Util.Set("flesh", "bloodyflesh", "alienflesh", "armorflesh", "zombieflesh", "antlion", "watermelon")
 
