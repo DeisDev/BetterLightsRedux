@@ -1,0 +1,53 @@
+[h1]Better Lights Redux[/h1]
+Adds light to the things in Garry's Mod that should give it off: gunfire, explosions, fire, Combine machines, energy weapons and more. It also replaces the flashlight.
+
+[b]This is a rewrite of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3597784225]Better Lights[/url]. Turn the original off first, or every light is drawn twice.[/b] Profiles and share codes from the original don't work here.
+
+[h2]Features[/h2]
+[list]
+[*][b]Muzzle flashes[/b] for players, NPCs and turrets, placed at the real muzzle. Melee weapons and fists never flash.
+[*][b]A new flashlight[/b] with seven lenses, custom textures, shadows, bounced light, sway and glare. It uses your normal flashlight key.
+[*][b]Explosions, bullet impacts, rocket launches and energy blasts[/b] light up their surroundings.
+[*][b]Glowing things:[/b] Combine soldiers, mines, turrets, manhacks, creatures, projectiles and pickups. Machines show their real state, so a hacked mine changes colour.
+[*][b]Searchlights[/b] on scanners and helicopters light what they point at.
+[*][b]Map shadows (optional):[/b] the map's own lights cast real-time shadows from players, NPCs and props. Off by default, because it can cost a lot of frame rate.
+[/list]
+
+[h2]Supported weapon addons[/h2]
+TFA, ArcCW, ARC9, Customizable Weaponry 2, Tactical RP, M9K, Modern Warfare Base, Sandstorm SWEP Base, FA:S 2.0, Draconic Base, VJ Base and JMod.
+
+[h2]Settings[/h2]
+Hold [b]C[/b] and click the Better Lights Redux icon, or type [b]blr_menu[/b] in the console. You can search every option, pick keys, save profiles and share your settings as a code. There are three presets: Balanced, Performance and Cinematic.
+
+[h2]Multiplayer[/h2]
+[table]
+[tr][th]The server[/th][th]What you get[/th][/tr]
+[tr][td]Runs the addon[/td][td]Everything[/td][/tr]
+[tr][td]Doesn't run it, sv_allowcslua 1[/td][td]The lights, but not shared flashlight looks, custom switch sounds or forced settings. A few NPC weapons may not flash[/td][/tr]
+[tr][td]Doesn't run it, sv_allowcslua 0[/td][td]Nothing. The game blocks your own Lua there, and an addon can't change that[/td][/tr]
+[/table]
+
+Server admins can force most settings for everyone. Performance limits and map shadows always stay with the player.
+
+[h2]Common questions[/h2]
+[b]My frame rate dropped.[/b]
+On the Performance page, lower "Beams with shadows" first. Turn off Map shadows if you have them on.
+
+[b]Lights blink out when a lot is going on.[/b]
+The game can only show 32 of these lights at once, shared by every addon. Raise "Lasting lights" or "Flashes at once" on the Performance page.
+
+[b]A tool or melee weapon flashes.[/b]
+Add its class to "Never flash" on the Muzzle flashes page. The Developer page shows the class of what you're looking at.
+
+[b]A weapon doesn't flash, or flashes in the wrong place.[/b]
+[url=https://github.com/DeisDev/BetterLightsRedux/issues]Report it on GitHub[/url] with the weapon's class and the addon it comes from.
+
+[h2]Credits[/h2]
+[list]
+[*]Map shadows are based on the idea of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3843858320]DLaS - Dynamic Lights and Shadows[/url] by Vuthakral. None of its code or files are used.
+[*]Silk icons by Mark James.
+[/list]
+
+Free software under the GNU General Public License, version 3 or later. The source code is on [url=https://github.com/DeisDev/BetterLightsRedux]GitHub[/url].
+
+Uploaded with [url=https://github.com/DeisDev/nwmpublisher]NWMPublisher[/url].
